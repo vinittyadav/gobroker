@@ -2,15 +2,15 @@ import SwiftUI
 import Combine
 
 final class AuthStore: ObservableObject {
-    @Published var signedIn: Bool = UserDefaults.standard.string(forKey: "accessToken") != nil
+    @Published var signedIn: Bool = KeychainHelper.read("accessToken") != nil
 
     func signIn(token: String) {
-        UserDefaults.standard.set(token, forKey: "accessToken")
+        KeychainHelper.save(token, for: "accessToken")
         signedIn = true
     }
 
     func signOut() {
-        UserDefaults.standard.removeObject(forKey: "accessToken")
+        KeychainHelper.delete("accessToken")
         signedIn = false
     }
 }
